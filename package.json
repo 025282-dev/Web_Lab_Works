@@ -2,7 +2,6 @@
   "name": "web_lab_-1",
   "version": "1.0.0",
   "description": "В роботі було використано Gemini. Gemini використовувався, щоб розібратись в конфліктах з Git, коли у мене не виходило запушити локальні зміни. \r Також Gemini використовувався, щоб зробити файл style.css і розібратись які параметри потрібні, щоб зробити охайний вигляд сторінки.\r Gemini ще був використаний для форматування звіту. Текст я писав самостійно, але у нього попросив структуру, щоб краще виглядало.",
-
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -14,14 +13,19 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  
   "bugs": {
     "url": "https://github.com/025282-dev/Web_Lab_Works/issues"
   },
   "homepage": "https://github.com/025282-dev/Web_Lab_Works#readme",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.11",
-    "typescript": "^7.0.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
     "vite": "^8.4.1"
   }
 }
