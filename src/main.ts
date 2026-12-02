@@ -14,7 +14,7 @@ function getInitTheme() {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-function applyTheme(theme) {
+function applyTheme(theme: Theme) {
     root.setAttribute('data-theme', theme);
     if (themeToggle) {
         themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
