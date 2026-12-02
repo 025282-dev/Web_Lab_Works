@@ -47,13 +47,12 @@ function initCatalog() {
     const closeModalButton = document.getElementById('close-modal');
 
     const urlParams = new URLSearchParams(window.location.search);
-    let services = []
+    let services: Service[] = [];
     let currentCategory = urlParams.get('category') || 'all';
     let searchquery = urlParams.get('q') || '';
     let isloading = false;
-    let lastfocusedelement = null;
-    let fetchcontroller = null;
-
+    let lastFocusedElement: HTMLElement | null = null;
+    let fetchController: AbortController | null = null;
     if (searchInput) {
         searchInput.value = searchquery;
     }
@@ -80,7 +79,11 @@ function initCatalog() {
         window.history.replaceState({}, '', newUrl);
     }
 
-    function renderState(message, { isError = false, onRetry = null } = {}) {
+    function interface RenderStateOptions {
+             isError?: boolean;
+             onRetry?: (() => void) | null;
+            }
+            {
             catalogGrid.replaceChildren();
 
             const box = document.createElement('div');
@@ -102,7 +105,7 @@ function initCatalog() {
         catalogGrid.appendChild(box);
     }
 
-function renderServices(list) {
+function renderServices(list: Service[]) {
             if (list.length === 0) {
                 renderState('За вашим запитом послуг не знайдено.');
                 return;
@@ -179,9 +182,9 @@ function renderServices(list) {
             });
         }
     }
-          function openModal(service, triggerElement) {
+          function openModal(service: Service, triggerElement: HTMLElement) {
             if (!modal) return;
-            lastfocusedelement = triggerElement;
+            lastFocusedElement = triggerElement;
             modalTitle.textContent = service.title;
             modalDescription.textContent = service.fullDesc;
             modalPrice.textContent = `Ціна: ${service.price}`;
@@ -230,7 +233,8 @@ function renderServices(list) {
             if (!link) return;
 
             event.preventDefault();
-            sidebarlist.querySelectorAll('.filter-link').forEach((item) => {
+            const filterLinks = document.querySelectorAll<HTMLElement>('.filter-link');
+            filterLinks.forEach((item) => {
                 item.classList.remove('active');
             });
             link.classList.add('active');
