@@ -239,16 +239,15 @@ modal.addEventListener('click', (event) => {
         }
     });
 
-    if (sidebarlist) {
+if (sidebarlist) {
         sidebarlist.addEventListener('click', (event) => {
             if (!(event.target instanceof Element)) return;
-            const link = event.target.closest('.filter-link');
+            const link = event.target.closest<HTMLElement>('.filter-link');
             if (!link) return;
 
             event.preventDefault();
-              if (!(event.target instanceof Element)) return;
-              const link = event.target.closest<HTMLElement>('.filter-link');           
-               filterLinks.forEach((item) => {
+            const filterLinks = sidebarlist.querySelectorAll<HTMLElement>('.filter-link');
+            filterLinks.forEach((item) => {
                 item.classList.remove('active');
             });
             link.classList.add('active');
