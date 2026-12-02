@@ -88,7 +88,7 @@ function initCatalog() {
            { isError = false, onRetry = null }: RenderStateOptions = {},
             ): void {
             if (!catalogGrid) return;
-
+            }
             const box = document.createElement('div');
             box.className = isError ? 'status-msg status-error' : 'status-msg';
 
@@ -162,23 +162,23 @@ function renderServices(list: Service[]) {
     }
 
     async function fetchServices() {
-        if (fetchcontroller) { fetchcontroller.abort(); }
+        if (fetchController) { fetchController.abort(); }
 
-        fetchcontroller = new AbortController();
+        fetchController = new AbortController();
         isloading = true;
         renderState('Завантаження послуг...');
 
         try {
-            const response = await fetch('services.json', { signal: fetchcontroller.signal });
+            const response = await fetch(`${import.meta.env.BASE_URL}services.json`, { signal: fetchController.signal });
             if (!response.ok) { 
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
-        const data = await response.json(); 
-        services = Array.isArray(data) ? data : [];
+        const data: unknown = await response.json();
+        services = parseServiceArray(data);
         isloading = false;
         applyFilters();
         } catch (error) {
-          if (error.name === 'AbortError') return; // Попередній запит скасовано штатно
+          if (error instanceof Error && error.name === 'AbortError') return; 
             isloading = false;
             renderState('Не вдалося завантажити каталог. Перевірте підключення до мережі.', {
                 isError: true,
@@ -187,7 +187,7 @@ function renderServices(list: Service[]) {
         }
     }
           function openModal(service: Service, triggerElement: HTMLElement) {
-            if (!modal) return;
+            if (!modal || !modalTitle || !modalDescription || !modalPrice) return;
             lastFocusedElement = triggerElement;
             modalTitle.textContent = service.title;
             modalDescription.textContent = service.fullDesc;
@@ -209,10 +209,12 @@ function renderServices(list: Service[]) {
                 event.clientY < rect.top ||
                 event.clientY > rect.bottom;
 
-            if (isOutside) {
-                modal.close();
-            }
-        });
+           modal.addEventListener('close', () => {
+            if (lastFocusedElement) {
+            lastFocusedElement.focus();
+            lastFocusedElement = null;
+              }
+           });
     modal.addEventListener ('close', (event) => {
         if (lastfocusedelement) {
             lastfocusedelement.focus();
@@ -222,8 +224,9 @@ function renderServices(list: Service[]) {
     }
 
     catalogGrid.addEventListener('click', (event) => {
-        const btn = event.target.closest('.details-button');
-        if (!btn) return;
+      if (!(event.target instanceof Element)) return;
+      const btn = event.target.closest<HTMLElement>('.details-button');       
+       if (!btn) return;
 
         const service = services.find((item) => String(item.id) === btn.dataset.id);
         if (service) {
@@ -233,12 +236,13 @@ function renderServices(list: Service[]) {
 
     if (sidebarlist) {
         sidebarlist.addEventListener('click', (event) => {
+            if (!(event.target instanceof Element)) return;
             const link = event.target.closest('.filter-link');
             if (!link) return;
 
             event.preventDefault();
-            const filterLinks = document.querySelectorAll<HTMLElement>('.filter-link');
-            filterLinks.forEach((item) => {
+              if (!(event.target instanceof Element)) return;
+              const link = event.target.closest<HTMLElement>('.filter-link');            filterLinks.forEach((item) => {
                 item.classList.remove('active');
             });
             link.classList.add('active');
@@ -250,7 +254,8 @@ function renderServices(list: Service[]) {
 
     if (searchInput) {
         searchInput.addEventListener('input', (event) => {
-            searchquery = event.target.value;
+            if (!(event.target instanceof HTMLInputElement)) return;
+            searchQuery = event.target.value;
             applyFilters();
         });
     }
