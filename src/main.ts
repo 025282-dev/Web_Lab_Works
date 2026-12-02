@@ -39,12 +39,10 @@ function initCatalog() {
     if (!catalogGrid) return;
 
     const sidebarlist = document.querySelector('.sidebar');
-    const searchInput = document.getElementById('search-input');
-    const modal = document.getElementById('service-modal');
-    const modalTitle = document.getElementById('modal-title');
-    const modalDescription = document.getElementById('modal-description');
-    const modalPrice = document.getElementById('modal-price');
-    const closeModalButton = document.getElementById('close-modal');
+    const searchEl = document.getElementById('search-input');
+    const searchInput = searchEl instanceof HTMLInputElement ? searchEl : null;
+    const modalEl = document.getElementById('service-modal');
+    const modal = modalEl instanceof HTMLDialogElement ? modalEl : null;
 
     const urlParams = new URLSearchParams(window.location.search);
     let services: Service[] = [];
@@ -57,7 +55,7 @@ function initCatalog() {
         searchInput.value = searchquery;
     }
     if (sidebarlist) { 
-        const filterLinks = sidebarlist.querySelectorAll('.filter-link');
+        const filterLinks = sidebarlist.querySelectorAll<HTMLElement>('.filter-link');
         const hasMatch = Array.from(filterLinks).some(link => link.dataset.category === currentCategory);
         if (!hasMatch) {
             currentCategory = 'all';
@@ -85,6 +83,11 @@ function initCatalog() {
             }
             {
             catalogGrid.replaceChildren();
+     function renderState(
+             message: string,
+           { isError = false, onRetry = null }: RenderStateOptions = {},
+            ): void {
+            if (!catalogGrid) return;
 
             const box = document.createElement('div');
             box.className = isError ? 'status-msg status-error' : 'status-msg';
@@ -106,6 +109,7 @@ function initCatalog() {
     }
 
 function renderServices(list: Service[]) {
+            if (!catalogGrid) return;
             if (list.length === 0) {
                 renderState('За вашим запитом послуг не знайдено.');
                 return;
@@ -149,7 +153,7 @@ function renderServices(list: Service[]) {
             const matchesText =
                 query === '' ||
                 item.title.toLowerCase().includes(query) ||
-                (item.shortDesc || item.description || '').toLowerCase().includes(query);
+                item.shortDesc.toLowerCase().includes(query);
 
             return matchesCategory && matchesText;
         });
