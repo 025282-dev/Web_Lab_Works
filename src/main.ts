@@ -1,6 +1,6 @@
-import type { FilterCategory, Service } from './types/service';
+import type { Service } from './types/service';
 import type { Theme } from './types/state';
-import { parseServices } from './utils/validators';
+import { parseServiceArray } from './utils/validators';
 
 function initTheme() {
     const themeToggle = document.getElementById('theme-toggle');
