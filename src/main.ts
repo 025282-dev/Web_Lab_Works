@@ -79,7 +79,7 @@ function initCatalog() {
         window.history.replaceState({}, '', newUrl);
     }
 
-    function interface RenderStateOptions {
+     interface RenderStateOptions {
              isError?: boolean;
              onRetry?: (() => void) | null;
             }
