@@ -43,6 +43,10 @@ function initCatalog() {
     const searchInput = searchEl instanceof HTMLInputElement ? searchEl : null;
     const modalEl = document.getElementById('service-modal');
     const modal = modalEl instanceof HTMLDialogElement ? modalEl : null;
+    const modalTitle = document.getElementById('modal-title');
+    const modalDescription = document.getElementById('modal-description');
+    const modalPrice = document.getElementById('modal-price');
+    const closeModalButton = document.getElementById('close-modal');
 
     const urlParams = new URLSearchParams(window.location.search);
     let services: Service[] = [];
