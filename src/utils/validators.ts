@@ -38,7 +38,6 @@ export function parseServiceArray(data: unknown): Service[] {
         } else {
             console.warn('Некоректна структура послуги у service.json:');
         }
-        services.push(item);
     } 
 return services;
 }
