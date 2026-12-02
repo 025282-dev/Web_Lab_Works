@@ -81,36 +81,39 @@ function initCatalog() {
         window.history.replaceState({}, '', newUrl);
     }
 
-     interface RenderStateOptions {
-             isError?: boolean;
-             onRetry?: (() => void) | null;
-            }
-            {
-            catalogGrid.replaceChildren();
-     function renderState(
-             message: string,
-           { isError = false, onRetry = null }: RenderStateOptions = {},
-            ): void {
-            if (!catalogGrid) return;
-            }
-            const box = document.createElement('div');
-            box.className = isError ? 'status-msg status-error' : 'status-msg';
-
-            const text = document.createElement('p');
-            text.textContent = message;
-            box.appendChild(text);
-
-            if (onRetry) {
-                const retryButton = document.createElement('button');
-                retryButton.type = 'button';
-                retryButton.textContent = 'Спробувати ще раз';
-                retryButton.addEventListener('click', onRetry);
-                box.appendChild(retryButton);
-            
-            }
-
-        catalogGrid.appendChild(box);
+    interface RenderStateOptions {
+         isError?: boolean;
+         onRetry?: (() => void) | null;
     }
+
+    function renderState(
+        message: string,
+         { isError = false, onRetry = null }: RenderStateOptions = {},
+        ): void {
+        if (!catalogGrid) return;
+        catalogGrid.replaceChildren();
+
+const box = document.createElement('div');
+  box.className = isError ? 'status-msg status-error' : 'status-msg';
+
+  const text = document.createElement('p');
+  text.textContent = message;
+  box.appendChild(text);
+
+  if (onRetry) {
+    const retryButton = document.createElement('button');
+    retryButton.type = 'button';
+    retryButton.className = 'retry-button';
+    retryButton.textContent = 'Спробувати ще раз';
+    retryButton.addEventListener('click', onRetry);
+    box.appendChild(retryButton);
+  }
+
+  catalogGrid.appendChild(box);
+}
+
+
+
 
 function renderServices(list: Service[]) {
             if (!catalogGrid) return;
@@ -205,25 +208,23 @@ function renderServices(list: Service[]) {
 
             });
     }
-     modal.addEventListener('click', (event) => {
+modal.addEventListener('click', (event) => {
             const rect = modal.getBoundingClientRect();
             const isOutside =
                 event.clientX < rect.left ||
                 event.clientX > rect.right ||
                 event.clientY < rect.top ||
                 event.clientY > rect.bottom;
+            if (isOutside) {
+                modal.close();
+            }
+        });
 
-           modal.addEventListener('close', () => {
+        modal.addEventListener('close', () => {
             if (lastFocusedElement) {
-            lastFocusedElement.focus();
-            lastFocusedElement = null;
-              }
-           });
-    modal.addEventListener ('close', (event) => {
-        if (lastfocusedelement) {
-            lastfocusedelement.focus();
-            lastfocusedelement = null;
-        }
+                lastFocusedElement.focus();
+                lastFocusedElement = null;
+            }
         });
     }
 
@@ -246,7 +247,8 @@ function renderServices(list: Service[]) {
 
             event.preventDefault();
               if (!(event.target instanceof Element)) return;
-              const link = event.target.closest<HTMLElement>('.filter-link');            filterLinks.forEach((item) => {
+              const link = event.target.closest<HTMLElement>('.filter-link');           
+               filterLinks.forEach((item) => {
                 item.classList.remove('active');
             });
             link.classList.add('active');
@@ -259,7 +261,7 @@ function renderServices(list: Service[]) {
     if (searchInput) {
         searchInput.addEventListener('input', (event) => {
             if (!(event.target instanceof HTMLInputElement)) return;
-            searchQuery = event.target.value;
+            searchquery = event.target.value;
             applyFilters();
         });
     }
