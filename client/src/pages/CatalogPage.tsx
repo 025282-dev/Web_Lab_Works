@@ -59,7 +59,7 @@ export function CatalogPage({
                     onCancel={() => setShowForm(false)}
                 />
             )}
-                <FilterBar<
+                <FilterBar
                     category={category}
                     query={query}
                     totalCount={filteredLots.length}
@@ -76,7 +76,17 @@ export function CatalogPage({
                         Спробувати ще раз
                     </button>
                     </div>
-                )}>
+                )}
                 
-    </section>
-  )
+                {status === 'success' && <LotList lots={filteredLots} onBidClick={setSelectedLot} />}
+
+                {selectedLot && (
+                    <BidModal
+                    lot={selectedLot}
+                    onClose={() => setSelectedLot(null)}
+                    onSubmitBid={onPlaceBid}
+                    />
+                )}
+       </section>
+  );
+}
