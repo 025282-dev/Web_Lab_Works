@@ -23,3 +23,16 @@ export function LotForm({ initialValues, submitLabel = 'Створити лот'
 const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
     const nextErrors: FormErrors = {};
     const priceNum = Number(startingPrice);
+
+   if (title.trim().length < 3) {
+      nextErrors.title = 'Назва має містити щонайменше 3 символи';
+    }
+    if (description.trim().length < 5) {
+      nextErrors.description = 'Опис має містити щонайменше 5 символів';
+    }
+    if (!Number.isFinite(priceNum) || priceNum <= 0) {
+      nextErrors.startingPrice = 'Стартова ціна має бути більшою за 0';
+    }
+    if (imageUrl.trim().length === 0) {
+      nextErrors.imageUrl = 'Вкажіть шлях до зображення';
+    }
