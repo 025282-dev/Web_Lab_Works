@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import type { SyntheticEvent } from 'react';
 import type { Lot } from '../types/lot';
 
 interface BidModalProps {
@@ -25,8 +25,8 @@ export function BidModal({ lot, onClose, onSubmitBid }: BidModalProps) {
     };
   }, []);
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
+    const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
+        e.preventDefault();
     const numeric = Number(amount);
     if (!Number.isFinite(numeric) || numeric <= lot.currentPrice) {
         setError(`Ставка має бути більшою за ${lot.currentPrice.toFixed(2)} грн`);
