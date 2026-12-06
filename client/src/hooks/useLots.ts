@@ -40,4 +40,38 @@ export function useLots() {
     }
 
     const addLot = (newLot: LotFormValues) => {
-        
+        setLots((prevLots) => [
+            const nextId = prev.reduce((max, lot) => Math.max(max, lot.id), 0) + 1;
+            const newLot = {
+                id: nextId,
+                ...values,
+                currentPrice: values.startingPrice,
+                status: 'active',
+            };
+            return [...prev, newLot];
+        ]);
+    };
+
+    const updateLot = (id: number, values: LotFormValues) => {
+        setLots((prev) =>
+            prev.map((lot) =>
+                lot.id === id
+                    ? { ...lot, ...values, currentPrice: Math.max(lot.currentPrice, values.startingPrice)
+                    }
+                    : lot
+            ),
+        );
+    };
+
+const placeBid = (id: number, Amount: number) => {
+    setLots((prev) =>
+        prev.map((lot) =>
+            lot.id === id && amount > lot.currentPrice
+                ? { ...lot, currentPrice: amount }
+                : lot
+        ),
+    );
+}
+
+return { lots, status, error, retry, addLot, updateLot, placeBid };
+}
