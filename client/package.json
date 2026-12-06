@@ -4,14 +4,14 @@
   "description": "В роботі було використано Gemini. Gemini використовувався, щоб розібратись в конфліктах з Git, коли у мене не виходило запушити локальні зміни. \r Також Gemini використовувався, щоб зробити файл style.css і розібратись які параметри потрібні, щоб зробити охайний вигляд сторінки.\r Gemini ще був використаний для форматування звіту. Текст я писав самостійно, але у нього попросив структуру, щоб краще виглядало.",
   "type": "module",
   "scripts": {
-  "dev": "vite",
-  "typecheck": "tsc --noEmit",
-  "build": "tsc --noEmit && vite build",
-  "preview": "vite preview",
-  "lint": "eslint src",
-  "format": "prettier --write \"src/**/*.{ts,css}\" \"*.html\"",
-  "format:check": "prettier --check \"src/**/*.{ts,css}\" \"*.html\""
-},
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "format": "prettier --write \"src/**/*.{ts,css}\" \"*.html\"",
+    "format:check": "prettier --check \"src/**/*.{ts,css}\" \"*.html\""
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/025282-dev/Web_Lab_Works.git"
@@ -26,12 +26,21 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "prettier": "^3.10.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0",
     "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   }
 }
