@@ -9,8 +9,9 @@ export default [
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    files: ['**/*.{ts,tsx}'],
     languageOptions: {
-      files: ['**/*.{ts,tsx}'],
+      
       globals: globals.browser,
     },
     plugins: {
