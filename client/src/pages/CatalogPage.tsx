@@ -38,4 +38,45 @@ export function CatalogPage({
    return matchesCategory && matchesQuery;
   });
 
-  
+  return (
+    <section className='catalog-page'>
+                <div className='page-header'>
+                    <h1>Каталог лотів</h1>
+                    <button
+                        type='button'
+                        className='btn-primary'
+                        onClick={() => setShowForm((prev) => !prev)}
+                    >
+                        {showForm ? 'Сховати форму' : 'Додати лот'}
+                    </button>
+                </div>
+            {showForm && (
+                <LotForm
+                   onSubmit={(values) => {
+                        onAddLot(values);
+                        setShowForm(false);
+                    }}
+                    onCancel={() => setShowForm(false)}
+                />
+            )}
+                <FilterBar<
+                    category={category}
+                    query={query}
+                    totalCount={filteredLots.length}
+                    onCategoryChange={setCategory}
+                    onQueryChange={setQuery}
+                />
+
+                {status === 'loading' && <p className="status-loading">Завантаження лотів...</p>}
+
+                {status === 'error' && (
+                    <div className="status-error" role="alert">
+                    <p>{error ?? 'Не вдалося завантажити лоти'}</p>
+                    <button type="button" className="btn-primary" onClick={onRetry}>
+                        Спробувати ще раз
+                    </button>
+                    </div>
+                )}>
+                
+    </section>
+  )
