@@ -39,19 +39,19 @@ export function useLots() {
         setReloadKey((prev) => prev + 1);
     }
 
-    const addLot = (newLot: LotFormValues) => {
-        setLots((prevLots) => [
-            const nextId = prev.reduce((max, lot) => Math.max(max, lot.id), 0) + 1;
-            const newLot = {
-                id: nextId,
-                ...values,
-                currentPrice: values.startingPrice,
-                status: 'active',
-            };
-            return [...prev, newLot];
-        ]);
-    };
-
+const addLot = (values: LotFormValues) => {
+    setLots((prev) => {
+      const nextId = prev.reduce((max, lot) => Math.max(max, lot.id), 0) + 1;
+      const newLot: Lot = {
+        id: nextId,
+        ...values,
+        currentPrice: values.startingPrice,
+        status: 'active',
+      };
+      return [newLot, ...prev];
+    });
+  };
+  
     const updateLot = (id: number, values: LotFormValues) => {
         setLots((prev) =>
             prev.map((lot) =>
