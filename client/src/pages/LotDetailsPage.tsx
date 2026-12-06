@@ -26,3 +26,38 @@ export function LotDetailsPage({
   if (status === 'loading') {
     return <p className="status-loading">Завантаження лота...</p>;
   }
+
+  const lotId = Number(id);
+  const lot = lots.find((item) => item.id === lotId);
+
+  if (!lot) {
+    return (
+        <section className='not-found'>
+            <h1>Лот не знайдено</h1>
+            <Link to="/" className='btn-primary'>
+                Повернутися до каталогу
+            </Link>
+        </section>
+    );
+  }
+
+ return (
+    <article className="lot-details">
+      <button type="button" className="btn-secondary" onClick={() => navigate(-1)}>
+        Назад
+      </button>
+
+      <h1>{lot.title}</h1>
+      <img
+            src={`${import.meta.env.BASE_URL}${lot.imageUrl}`}
+            alt={lot.title}
+            width={480}
+            height={300}
+            className="lot-details-image"
+        />
+      <p>{lot.description}</p>
+      <p>Категорія: {lot.category}</p>
+      <p>Стартова ціна: {lot.startingPrice.toFixed(2)} грн</p>
+      <p>
+        Поточна ставка: <strong>{lot.currentPrice.toFixed(2)} грн</strong>
+      </p>
