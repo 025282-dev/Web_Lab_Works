@@ -61,3 +61,49 @@ export function LotDetailsPage({
       <p>
         Поточна ставка: <strong>{lot.currentPrice.toFixed(2)} грн</strong>
       </p>
+    <div className='lot-actions'>
+        <button
+            type='button'
+            className='btn-primary'
+            disabled={lot.status === 'closed'}
+            onClick={() => setIsBidding(true)}
+        >
+            {lot.status === 'closed' ? 'Торги завершено' : 'Зробити ставку'}
+        </button>
+
+        <button
+            type='button'
+            className='btn-secondary'
+            onClick={() => setIsEditing((prev) => !prev)}
+        >
+            {isEditing ? 'Скасувати редагування' : 'Редагувати лот'}
+        </button>
+    </div>
+
+    {isEditing && (
+        <LotForm
+          initialValues={{
+            title: lot.title,
+            category: lot.category,
+            description: lot.description,
+            imageUrl: lot.imageUrl,
+            startingPrice: lot.startingPrice,
+          }}
+          submitLabel='Зберегти зміни'
+          onSubmit={(values) => {
+            onUpdateLot(lot.id, values);
+            setIsEditing(false);
+          }}
+          onCancel={() => setIsEditing(false)}
+        />
+      )}
+      {isBidding && (
+        <BidModal
+          lot={lot}
+          onClose={() => setIsBidding(false)}
+          onSubmitBid={onPlaceBid}
+        />
+      )}
+    </article>
+  );
+}
