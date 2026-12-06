@@ -66,7 +66,7 @@ const addLot = (values: LotFormValues) => {
 const placeBid = (id: number, amount: number) => {
     setLots((prev) =>
         prev.map((lot) =>
-            lot.id === id && amount > lot.currentPrice
+            lot.id === id && lot.status === 'active' && amount > lot.currentPrice
                 ? { ...lot, currentPrice: amount }
                 : lot
         ),
