@@ -27,3 +27,15 @@ export function CatalogPage({
   const [query, setQuery] = useState('');
   const [showForm, setShowForm] = useState(false);
   const [selectedLot, setSelectedLot] = useState<Lot | null>(null);
+
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredLots = lots.filter((lot) => {
+    const matchesCategory = category === 'all' || lot.category === category
+    const matchesQuery = 
+        normalizedQuery === '' ||
+        lot.title.toLowerCase().includes(normalizedQuery) ||
+        lot.description.toLowerCase().includes(normalizedQuery);
+   return matchesCategory && matchesQuery;
+  });
+
+  
