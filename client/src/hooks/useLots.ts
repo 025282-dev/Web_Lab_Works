@@ -51,7 +51,7 @@ const addLot = (values: LotFormValues) => {
       return [newLot, ...prev];
     });
   };
-  
+
     const updateLot = (id: number, values: LotFormValues) => {
         setLots((prev) =>
             prev.map((lot) =>
@@ -63,7 +63,7 @@ const addLot = (values: LotFormValues) => {
         );
     };
 
-const placeBid = (id: number, Amount: number) => {
+const placeBid = (id: number, amount: number) => {
     setLots((prev) =>
         prev.map((lot) =>
             lot.id === id && amount > lot.currentPrice
