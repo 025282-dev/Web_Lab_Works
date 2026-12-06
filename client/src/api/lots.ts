@@ -13,16 +13,16 @@ function isLotStatus(value: unknown): value is LotStatus {
 
 function isLot(value: unknown): value is Lot {
     if (typeof value !== 'object' || value === null) return false;
-    const itemm = value as Record<string, unknown>;
+    const item = value as Record<string, unknown>;
     return (
-        typeof itemm.id === 'number' &&
-        typeof itemm.title === 'string' &&
-        typeof itemm.description === 'string' &&
-        isLotCategory(itemm.category) &&
-        isLotStatus(itemm.status) &&
-        typeof itemm.imageUrl === 'string' &&
-        typeof itemm.startingPrice === 'number' &&
-        typeof itemm.currentPrice === 'number'
+        typeof item.id === 'number' &&
+        typeof item.title === 'string' &&
+        typeof item.description === 'string' &&
+        isLotCategory(item.category) &&
+        isLotStatus(item.status) &&
+        typeof item.imageUrl === 'string' &&
+        typeof item.startingPrice === 'number' &&
+        typeof item.currentPrice === 'number'
     );
 }
 
