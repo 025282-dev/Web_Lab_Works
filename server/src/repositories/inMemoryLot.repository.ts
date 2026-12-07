@@ -68,3 +68,58 @@ const INITIAL_LOTS: Lot[] = [
     status: 'closed',
   },
 ];
+
+export class InMemoryRepository implements ILotRepository{
+    private lots: Lot [];
+    private nextId: number;
+
+    constructor(initialLots: Lot[] = INITIAL_LOTS) {
+    this.lots = initialLots.map((lot) => ({ ...lot }));
+    const maxId = this.lots.reduce((max, lot) => Math.max(max, lot.id), 0);
+    this.nextId = maxId + 1;
+}
+
+async findAll(): Promise<Lot[]> {
+    return this.lots.map((lot) => ({...lot}))
+}
+
+async findById(id: number): Promise<Lot | null> {
+    const lot = this.lots.find((item) => item.id === id);
+    return lot ? { ...lot } : null;
+  }
+
+  async create(data: NewLotData): Promise<Lot> {
+    const newLot: Lot = {
+      id: this.nextId++,
+      ...data,
+    };
+    this.lots.push(newLot);
+    return { ...newLot };
+  }
+
+  async update(id: number, data: UpdateLotData): Promise<Lot | null> {
+    const index = this.lots.findIndex((item) => item.id === id);
+    if (index === -1) {
+      return null;
+    }
+
+    const existing = this.lots[index];
+    if (!existing) {
+      return null;
+    }
+
+    const updated: Lot = { ...existing, ...data };
+    this.lots[index] = updated;
+    return { ...updated };
+  }
+
+  async delete(id: number): Promise<boolean> {
+    const index = this.lots.findIndex((item) => item.id === id);
+    if (index === -1) {
+      return false;
+    }
+
+    this.lots.splice(index, 1);
+    return true;
+  }
+}
