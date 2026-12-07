@@ -6,3 +6,5 @@ dist/
 server/dist/
 server/node_modules/
 server/.env
+!.env.example
+!server/.env.example
