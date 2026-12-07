@@ -40,6 +40,9 @@
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 
   --container-max-width: 1200px;
+
+  --color-danger: #dc2626;
+  --color-success: #15803d;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -62,6 +65,8 @@
     --color-border-dark: #4b5563;
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
     --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --color-danger: #f87171;
+    --color-success: #4ade80;
   }
 }
 
@@ -82,6 +87,8 @@
 
   --color-border: #374151;
   --color-border-dark: #4b5563;
+  --color-danger: #f87171;
+  --color-success: #4ade80;
 }
 
 [data-theme='light'] {
@@ -98,4 +105,6 @@
   --color-primary-focus: #7c3aed;
   --color-border: #dee2e6;
   --color-border-dark: #352b2b;
+  --color-danger: #dc2626;
+  --color-success: #15803d;
 }
