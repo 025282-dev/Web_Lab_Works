@@ -1,0 +1,90 @@
+@baseUrl = http://localhost:3000
+
+#Healthcheck (200)
+GET {{baseUrl}}/health
+
+### список лотів (200)
+
+GET {{baseUrl}}/api/v1/lots?page=1&limit=3
+
+### фільтрація та сортування 200
+GET {{baseUrl}}/api/v1/lots?category=pets&sortBy=startingPrice&order=desc
+
+### пошук за текстом 200
+GET {{baseUrl}}/api/v1/lots?search=Руфус
+
+### отримання одного лота 200
+GET {{baseUrl}}/api/v1/lots/1
+
+### ніснуючий лот 404
+GET {{baseUrl}}/api/v1/lots/999
+
+### некоректний айді у параметр 422
+GET {{baseUrl}}/api/v1/lots/abc
+
+### створення валідного лота 201 + локація
+POST {{baseUrl}}/api/v1/lots
+Content-Type: application/json
+
+{
+  "title": "Старий паяльник",
+  "description": "Гріється довго, але ще живий",
+  "category": "tech",
+  "imageUrl": "logo.jpg",
+  "startingPrice": 12.5
+}
+
+### створення з невалідними даними 422 + перелік полів
+
+POST {{baseUrl}}/api/v1/lots
+Content-Type: application/json
+
+{
+  "title": "А",
+  "description": "123",
+  "category": "cars",
+  "imageUrl": "",
+  "startingPrice": -5
+}
+
+### битий джйсон у запиті 400 invalid_json
+POST {{baseUrl}}/api/v1/lots
+Content-Type: application/json
+
+{ "title": "Broken JSON" }
+
+###часткове оновлення лота 200
+
+PATCH {{baseUrl}}/api/v1/lots/1
+Content-Type: application/json
+
+{
+  "currentPrice": 5.0
+}
+
+###оновлення з порушення правил курент прайс меньше за стартінг 422
+PATCH {{baseUrl}}/api/v1/lots/1
+Content-Type: application/json
+
+{
+  "currentPrice": 1.0
+}
+
+###оновлення порожнім тілом 422
+
+PATCH {{baseUrl}}/api/v1/lots/1
+Content-Type: application/json
+
+{}
+
+###видалення лота 204 но контент
+
+DELETE {{baseUrl}}/api/v1/lots/7
+
+###повторне видалення того ж лота 404
+
+DELETE {{baseUrl}}/api/v1/lots/7
+
+### неіснуючий маршрут 404 раут_нот_фаунд
+
+GET {{baseUrl}}/api/v1/unknown
