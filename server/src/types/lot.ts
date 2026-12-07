@@ -12,3 +12,37 @@ export interface Lot {
   currentPrice: number;
 }
 
+export type CreateLotDo = Pick <
+    Lot,
+    'title' | 'description' | 'category' | 'imageUrl' | 'startingPrice'
+>;
+
+export type  UpdateLotDo = Partial <
+    CreateLotDo & Pick<Lot, 'status' | 'currentPrice'>
+    >;
+
+export type LotSortField = 'id' | 'title' | 'startingPrice' | 'currentPrice';
+export type SortOrder = 'asc' | 'desc';
+
+export interface LotListQuery {
+  page: number;
+  limit: number;
+  category?: LotCategory;
+  status?: LotStatus;
+  search?: string;
+  sortBy: LotSortField;
+  order: SortOrder;
+}
+
+export interface PaginatedResult<T> {
+  data: T[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+
+    
