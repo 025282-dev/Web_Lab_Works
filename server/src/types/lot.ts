@@ -12,13 +12,13 @@ export interface Lot {
   currentPrice: number;
 }
 
-export type CreateLotDo = Pick <
+export type CreateLotDto = Pick <
     Lot,
     'title' | 'description' | 'category' | 'imageUrl' | 'startingPrice'
 >;
 
-export type  UpdateLotDo = Partial <
-    CreateLotDo & Pick<Lot, 'status' | 'currentPrice'>
+export type  UpdateLotDto = Partial <
+    CreateLotDto & Pick<Lot, 'status' | 'currentPrice'>
     >;
 
 export type LotSortField = 'id' | 'title' | 'startingPrice' | 'currentPrice';
