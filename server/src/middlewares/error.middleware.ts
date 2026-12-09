@@ -32,6 +32,33 @@ export function errorMiddleware(
     return;
   }
 
+  if (isPgError(err)) {
+    if (err.code === '23505') {
+      res.status(409).json({
+        error: {code: 'CONFLICT', message: 'Record already exists'},
+      });
+      return;
+    }
+    if (err.code === '23503') {
+      res.status(422).json({
+        error: { code: 'FOREIGN_KEY_VIOLATION', message: 'Referenced record not found'}
+      });
+      return;
+    }
+    if (err.code === '23514') {
+      res.status(422).json({
+        error: { code: 'CHECK_VIOLATION', message: 'Value violates database constraints' },
+      });
+      return;
+    } 
+    if (err.code === '22P02') {
+        res.status(400).json({
+          error: { code: 'INVALID_INPUT', message: 'Invalid input syntax' },
+        });
+        return;
+    }
+  }
+
 function isPgError(err: unknown): err is { code: string} {
   return (
     typeof err === 'object' &&
