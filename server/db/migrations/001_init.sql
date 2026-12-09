@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS lots (
     image_url TEXT NOT NULL CHECK (char_length(trim(image_url)) >= 1),
     starting_price NUMERIC(10,2) NOT NULL CHECK (starting_price > 0),
     current_price NUMERIC(10,2) NOT NULL CHECK (current_price >= starting_price),
-    created_at TIMESTAMPZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE IF NOT EXISTS bids (
