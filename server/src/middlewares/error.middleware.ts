@@ -32,6 +32,15 @@ export function errorMiddleware(
     return;
   }
 
+function isPgError(err: unknown): err is { code: string} {
+  return (
+    typeof err === 'object' &&
+    err !== null &&
+    'code' in err &&
+    typeof (err as {code:unknown}).code === 'string'
+  );
+}
+
   console.error('Unhandled error:', err);
   res.status(500).json({
     error: {

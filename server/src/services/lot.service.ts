@@ -16,57 +16,19 @@ export class LotService {
   }
 
 async getLots(query: LotListQuery): Promise<PaginatedResult<Lot>> {
-    const allLots = await this.repository.findAll();
+    const { data, total } = await this.repository.findAll(query);
+    const totalPages = Math.ceil(total / query.limit);
 
-
-// фільтри //
-
-const filtered = allLots.filter((lot) => {
-    if (query.category && lot.category !== query.category) {
-        return false;
-    }
-    if (query.status && lot.status !== query.status) {
-        return false;
-    }
-    if (query.search) {
-        const needle = query.search.toLowerCase();
-        const matchesTitle = lot.title.toLowerCase().includes(needle);
-        const matchesDesc = lot.description.toLowerCase().includes(needle);
-        if (!matchesTitle && !matchesDesc) {
-            return false;
-        }
-    }
-    return true;
-})
-
-// сортіровка
-
-const direction = query.order === 'desc' ? -1 : 1;
-const sorted = [...filtered].sort((a,b) =>  {
-    const field = query.sortBy;
-    if (field === 'title') {
-        return a.title.localeCompare(b.title) * direction;
-    }
-    return (a[field] - b[field]) * direction;
-});
-
-/////////
-
-const total = sorted.length;
-const totalPages = Math.ceil(total/query.limit);
-const startIndex = (query.page - 1) * query.limit;
-const data = sorted.slice(startIndex, startIndex + query.limit);
-
-return {
-    data,
-    meta: {
+    return {
+      data,
+      meta: {
         page: query.page,
         limit: query.limit,
         total,
         totalPages,
-    },
-  };
-}
+      },
+    };
+  }
 
 async getLotById(id: number): Promise<Lot> {
     const lot = await this.repository.findById(id);
