@@ -31,6 +31,17 @@ export function createApp() {
 
   // healthcheck
 
+  app.get('/', (_req, res) => {
+    res.status(200).json({
+      service: 'Web Lab Works Auction API',
+      status: 'ok',
+      endpoints: {
+        health: '/health',
+        lots: '/api/v1/lots',
+      },
+    });
+  });
+
   app.get('/health', (_req, res) => {
     res.status(200).json({ status: 'ok' });
   });
