@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Lot } from '../types/lot';
+import { resolveImageUrl } from '../utils/image';
 
 interface LotCardProps {
   lot: Lot;
@@ -12,7 +13,7 @@ export function LotCard({ lot, onBidClick }: LotCardProps) {
   return (
     <article className="lot-card">
         <img
-        src={`${import.meta.env.BASE_URL}${lot.imageUrl}`}
+        src={resolveImageUrl(lot.imageUrl)}
         alt={lot.title}
         width={320}
         height={200}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { BidModal } from '../components/BidModal';
 import { LotForm } from '../components/LotForm';
+import { resolveImageUrl } from '../utils/image';
 import type { LoadStatus } from '../hooks/useLots';
 import type { Lot, LotFormValues } from '../types/lot';
 
@@ -49,7 +50,7 @@ export function LotDetailsPage({
 
       <h1>{lot.title}</h1>
       <img
-            src={`${import.meta.env.BASE_URL}${lot.imageUrl}`}
+            src={resolveImageUrl(lot.imageUrl)}
             alt={lot.title}
             width={480}
             height={300}
