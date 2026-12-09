@@ -1,4 +1,7 @@
-import type { Lot, LotCategory, LotStatus } from '../types/lot';
+import type { Lot, LotCategory, LotFormValues, LotStatus } from '../types/lot';
+
+const API_BASE = (import.meta.env.VITE_API_URL ?? 'http://localhost:3000').replace(/\/$/, '');
+const LOTS_URL = `${API_BASE}/api/v1/lots`;
 
 const CATEGORIES: readonly LotCategory[] = ['pets', 'tech', 'household', 'other'];
 const STATUSES: readonly LotStatus[] = ['active', 'closed'];
@@ -24,17 +27,69 @@ function isLot(value: unknown): value is Lot {
         typeof item.startingPrice === 'number' &&
         typeof item.currentPrice === 'number'
     );
-}
+}      
+
+ async function extractErrorMessage(response: Response, fallback: string): Promise<string> {
+  try {
+    const body: unknown = await response.json();
+    if (
+      typeof body === 'object' &&
+      body !== null &&
+      'error' in body &&
+      typeof (body as { error?: { message?: unknown } }).error?.message === 'string'
+    ) {
+      return (body as { error: { message: string } }).error.message;
+    }
+  } catch {
+    // ignore non-JSON error bodies
+    }
+    return `${fallback} (HTTP ${response.status})`;
+    }       
+        
+
+
 
 export async function fetchLots(signal?: AbortSignal): Promise<Lot[]> {
- const response = await fetch(`${import.meta.env.BASE_URL}lots.json`, { signal });
- if (!response.ok) {
-  throw new Error(`Помилка завантаження лотів: HTTP ${response.status}`);
- }
-
- const data: unknown = await response.json();
- if (!Array.isArray(data) || !data.every(isLot)) {
-    throw new Error('Некоректний формат даних у lots.json');
+  const response = await fetch(`${LOTS_URL}?limit=50`, { signal });
+  if (!response.ok) {
+    throw new Error(await extractErrorMessage(response, 'Помилка завантаження лотів'));
   }
-  return data;
+
+  const json: unknown = await response.json();
+  const list =
+    typeof json === 'object' && json !== null && 'data' in json
+      ? (json as { data: unknown }).data
+      : null;
+
+  if (!Array.isArray(list) || !list.every(isLot)) {
+    throw new Error('Некоректний формат відповіді від API');
+  }
+  return list;
+}
+
+export async function createLotApi(values: LotFormValues): Promise<Lot> {
+    const response = await fetch(LOTS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type' : 'application/json'},
+        body: JSON.stringify(values),
+    });
+    if (!response.ok) {
+        throw new Error(await extractErrorMessage(response, 'Не вдалося створити лот'));
+    }
+    const json: unknown = await response.json();
+    const updated =
+        typeof json === 'object' && json !== null && 'data' in json
+        ? (json as { data: unknown}).data
+        : null;
+    if (!isLot(updated)) {
+        throw new Error('Некоректна відповідь сервера при оновлені лота');
+    }
+    return updated;
+}
+
+export async function deleteLotApi(id: number): Promise<void> {
+    const response = await fetch (`${LOTS_URL}/${id}`, {method: 'DELETE'});
+    if (!response.ok) {
+        throw new Error(await extractErrorMessage(response, 'Не вдалося видалити лот'));
+    }
 }
