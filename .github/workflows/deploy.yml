@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+        env:
+          VITE_API_URL: https://web-lab-works.onrender.com
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./client/dist
