@@ -88,3 +88,6 @@ DELETE {{baseUrl}}/api/v1/lots/7
 ### неіснуючий маршрут 404 раут_нот_фаунд
 
 GET {{baseUrl}}/api/v1/unknown
+
+###
+GET {{baseUrl}}/api/v1/lots?search=Старий паяльник
