@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {fetchLots} from '../api/lots';
+import { createLotApi, fetchLots, updateLotApi } from '../api/lots';
 import type {Lot, LotFormValues} from '../types/lot';
 
 export type LoadStatus = 'loading' | 'success' | 'error';
@@ -39,39 +39,20 @@ export function useLots() {
         setReloadKey((prev) => prev + 1);
     }
 
-const addLot = (values: LotFormValues) => {
-    setLots((prev) => {
-      const nextId = prev.reduce((max, lot) => Math.max(max, lot.id), 0) + 1;
-      const newLot: Lot = {
-        id: nextId,
-        ...values,
-        currentPrice: values.startingPrice,
-        status: 'active',
-      };
-      return [newLot, ...prev];
-    });
-  };
+const addLot = async (values: LotFormValues) => {
+    const created = await createLotApi(values);
+    setLots((prev) => [created, ...prev]);
+};
 
-    const updateLot = (id: number, values: LotFormValues) => {
-        setLots((prev) =>
-            prev.map((lot) =>
-                lot.id === id
-                    ? { ...lot, ...values, currentPrice: Math.max(lot.currentPrice, values.startingPrice)
-                    }
-                    : lot
-            ),
-        );
-    };
+const updateLot = async (id: number, values: LotFormValues) => {
+    const updated = await updateLotApi(id,values);
+    setLots((prev) => prev.map((lot) => (lot.id === id ? updated : lot)));
+};
 
-const placeBid = (id: number, amount: number) => {
-    setLots((prev) =>
-        prev.map((lot) =>
-            lot.id === id && lot.status === 'active' && amount > lot.currentPrice
-                ? { ...lot, currentPrice: amount }
-                : lot
-        ),
-    );
-}
+const placeBid async = (id: number, amount: number) => {
+    const updated = await updateLotApi(id, { currentPrice: amount});
+    setLots((prev) => prev.map((Lot) => (lots.id === id ? updated: lot)));
+};
 
 return { lots, status, error, retry, addLot, updateLot, placeBid };
 }

@@ -1,5 +1,6 @@
 import type { Lot, LotCategory, LotFormValues, LotStatus } from '../types/lot';
 
+
 const API_BASE = (import.meta.env.VITE_API_URL ?? 'http://localhost:3000').replace(/\/$/, '');
 const LOTS_URL = `${API_BASE}/api/v1/lots`;
 
@@ -85,6 +86,31 @@ export async function createLotApi(values: LotFormValues): Promise<Lot> {
         throw new Error('Некоректна відповідь сервера при оновлені лота');
     }
     return updated;
+}
+
+export async function updateLotApi(
+  id: number,
+  values: Partial<LotFormValues & { currentPrice: number; status: LotStatus }>
+): Promise<Lot> {
+  const response = await fetch(`${LOTS_URL}/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(values),
+  });
+  if (!response.ok) {
+    throw new Error(await extractErrorMessage(response, 'Не вдалося оновити лот'));
+  }
+
+  const json: unknown = await response.json();
+  const updated =
+    typeof json === 'object' && json !== null && 'data' in json
+      ? (json as { data: unknown }).data
+      : null;
+
+  if (!isLot(updated)) {
+    throw new Error('Некоректна відповідь сервера при оновленні лота');
+  }
+  return updated;
 }
 
 export async function deleteLotApi(id: number): Promise<void> {
