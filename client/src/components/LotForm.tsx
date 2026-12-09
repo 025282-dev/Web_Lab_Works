@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import type { SyntheticEvent } from 'react';
+import type { ChangeEvent, SyntheticEvent } from 'react';
 import type { LotCategory, LotFormValues } from '../types/lot';
+import { compressImageToDataUrl, resolveImageUrl } from '../utils/image';
 
 interface LotFormProps {
   initialValues?: LotFormValues;
@@ -18,6 +19,26 @@ export function LotForm({ initialValues, submitLabel = 'Створити лот'
     const [startingPrice, setStartingPrice] = useState(initialValues ? String(initialValues.startingPrice) : '',);
     const [imageUrl, setImageUrl] = useState(initialValues?.imageUrl ?? 'logo.jpg');
     const [errors, setErrors] = useState<FormErrors>({});
+
+const [uploading, setUploading] = useState(false);
+
+const handleFileChange = async (e: ChangeEvent <HTMLInputElement>) => {
+  const file = e.target.files?.[0];
+  if (!file) return
+
+  setUploading(true);
+  setErrors((prev) => ({...prev, imageUrl: undefined}));
+
+  try {
+    const dataUrl = await compressImageToDataUrl(file);
+    setImageUrl(dataUrl);
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Не вдалося обробити фотографію';
+    setErrors((prev) => ({...prev, imageUrl: message}));
+  } finally {
+    setUploading(false);
+  }
+};
 
 const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -90,16 +111,22 @@ const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
       </label>
 
         <label>
-            Зображення (файл у public/)
+            Фото лота :
             <input
-                type="text"
-                value={imageUrl}
-                onChange={(e) => {
-                    setImageUrl(e.target.value);
-                    setErrors((prev) => ({ ...prev, imageUrl: undefined }));
-                }}
-            />
-        {errors.imageUrl && <span className="field-error">{errors.imageUrl}</span>}
+                type='file'
+                accept='image/*'
+                onChange={handleFileChange}
+                disabled={uploading}
+             />
+             {uploading && <span>Обробка фото...</span>}
+             {imageUrl && (
+              <img
+                  src={resolveImageUrl(imageUrl)}
+                  alt="Попередній перегляд"
+                  style={{ maxWidth: '200px', maxHeight: '140px', objectFit: 'cover', marginTop: '8px', borderRadius: '8px' }}
+              />
+             )}
+             {errors.imageUrl && <span className="field-error">{errors.imageUrl}</span>}   
       </label>
 
         <label>
@@ -118,12 +145,12 @@ const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
         <div className='form-actions'>  
             {onCancel && (
                 <button type='button' className='btn-secondary' onClick={onCancel}>
-                    Скаскувати
+                    Скасувати
                 </button>
 
             )}
-          <button type='submit' className='btn-primary'>
-            {submitLabel}
+          <button type='submit' className='btn-primary' disabled={uploading}>
+            {uploading ? 'Обробка...' : submitLabel}
           </button>
         </div>
     </form>
