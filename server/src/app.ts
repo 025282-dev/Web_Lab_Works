@@ -25,7 +25,7 @@ export function createApp() {
   const allowedOrigins = env.CORS_ORIGIN.split(',').map((o) => o.trim());
 
   app.use(cors({ origin: allowedOrigins }));
-  app.use(express.json({ limit: '100kb'}));
+  app.use(express.json({ limit: '500kb'}));
   app.use(loggerMiddleware);
   app.use(rateLimitMiddleware);
 
