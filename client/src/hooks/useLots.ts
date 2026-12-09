@@ -49,9 +49,9 @@ const updateLot = async (id: number, values: LotFormValues) => {
     setLots((prev) => prev.map((lot) => (lot.id === id ? updated : lot)));
 };
 
-const placeBid async = (id: number, amount: number) => {
+const placeBid = async (id: number, amount: number) => {
     const updated = await updateLotApi(id, { currentPrice: amount});
-    setLots((prev) => prev.map((Lot) => (lots.id === id ? updated: lot)));
+    setLots((prev) => prev.map((lot) => (lot.id === id ? updated: lot)));
 };
 
 return { lots, status, error, retry, addLot, updateLot, placeBid };
