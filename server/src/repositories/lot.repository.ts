@@ -1,10 +1,14 @@
-import type { Lot } from '../types/lot.js';
+import type { Lot, LotListQuery } from '../types/lot.js';
 
 export type NewLotData = Omit<Lot, 'id'>;
 export type UpdateLotData = Partial<Omit<Lot, 'id'>>;
 
+export interface PaginatedLotsData {
+  data: Lot[];
+  total: number;
+}
 export interface ILotRepository {
-    findAll(): Promise<Lot[]>;
+    findAll(query: LotListQuery): Promise<PaginatedLotsData>;
     findById(id: number): Promise<Lot | null>;
     create(data: NewLotData): Promise<Lot>;
     update(id: number, data: UpdateLotData): Promise<Lot | null>;
