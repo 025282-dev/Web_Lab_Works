@@ -51,7 +51,7 @@ Content-Type: application/json
 POST {{baseUrl}}/api/v1/lots
 Content-Type: application/json
 
-{ "title": "Broken JSON" }
+{ "title": "Broken JSON }
 
 ###часткове оновлення лота 200
 
