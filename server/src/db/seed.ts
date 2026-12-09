@@ -146,7 +146,7 @@ async function seed(): Promise<void> {
     await client.query('BEGIN');
 
     if (shouldReset) {
-        await client.query('TRUNCATE TABLE bids, lots RESTART IDENTITE CASCADE');
+        await client.query('TRUNCATE TABLE bids, lots RESTART IDENTITY CASCADE');
     
     } else {
         const existing = await client.query<{ count: number}>(
