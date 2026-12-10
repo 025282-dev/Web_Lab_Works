@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import { createLotApi, fetchLots, updateLotApi } from '../api/lots';
+import { createLotApi, deleteLotApi, fetchLots, updateLotApi } from '../api/lots';
 import type {Lot, LotFormValues} from '../types/lot';
 
 export type LoadStatus = 'loading' | 'success' | 'error';
@@ -54,5 +54,10 @@ const placeBid = async (id: number, amount: number) => {
     setLots((prev) => prev.map((lot) => (lot.id === id ? updated: lot)));
 };
 
-return { lots, status, error, retry, addLot, updateLot, placeBid };
+const deleteLot = async (id: number) => {
+  await deleteLotApi(id);
+  setLots((prev) => prev.filter((lot) => lot.id !== id));
+};
+
+return { lots, status, error, retry, addLot, updateLot, placeBid, deleteLot };
 }

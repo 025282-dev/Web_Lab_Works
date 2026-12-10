@@ -11,6 +11,7 @@ interface LotDetailsPageProps {
   status: LoadStatus;
   onUpdateLot: (id: number, values: LotFormValues) => void;
   onPlaceBid: (lotId: number, amount: number) => void;
+  onDeleteLot: (id: number) => Promise<void>;
 }
 
 export function LotDetailsPage({
@@ -18,11 +19,14 @@ export function LotDetailsPage({
   status,
   onUpdateLot,
   onPlaceBid,
+  onDeleteLot,
 }: LotDetailsPageProps) {
   const { id } = useParams();
   const navigate = useNavigate();
   const [isEditing, setIsEditing] = useState(false);
   const [isBidding, setIsBidding] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   if (status === 'loading') {
     return <p className="status-loading">Завантаження лота...</p>;
@@ -41,6 +45,23 @@ export function LotDetailsPage({
         </section>
     );
   }
+
+  const handleDelete = async () => {
+    const confirmed = window.confirm(`Видалити лот «${lot.title}»? Цю дію неможливо скасувати.`);
+    if (!confirmed) return;
+
+    setIsDeleting(true);
+    setDeleteError(null);
+
+    try {
+      await onDeleteLot(lot.id);
+      navigate('/', { replace: true });
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Не вдалося видалити лот';
+      setDeleteError(message);
+      setIsDeleting(false);
+    }
+  };
 
  return (
     <article className="lot-details">
@@ -66,7 +87,7 @@ export function LotDetailsPage({
         <button
             type='button'
             className='btn-primary'
-            disabled={lot.status === 'closed'}
+            disabled={lot.status === 'closed' || isDeleting}
             onClick={() => setIsBidding(true)}
         >
             {lot.status === 'closed' ? 'Торги завершено' : 'Зробити ставку'}
@@ -75,11 +96,23 @@ export function LotDetailsPage({
         <button
             type='button'
             className='btn-secondary'
+            disabled={isDeleting}
             onClick={() => setIsEditing((prev) => !prev)}
         >
             {isEditing ? 'Скасувати редагування' : 'Редагувати лот'}
         </button>
+
+        <button
+          type="button"
+          className="btn-danger"
+          disabled={isDeleting}
+          onClick={handleDelete}
+        >
+          {isDeleting ? 'Видалення...' : 'Видалити лот'}
+        </button>
     </div>
+    
+    {deleteError && <p className="field-error">{deleteError}</p>}
 
     {isEditing && (
         <LotForm
