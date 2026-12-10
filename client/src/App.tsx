@@ -6,7 +6,7 @@ import { LotDetailsPage } from './pages/LotDetailsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export function App() {
-  const { lots, status, error, retry, addLot, updateLot, placeBid } = useLots();
+  const { lots, status, error, retry, addLot, updateLot, placeBid, deleteLot } = useLots();
 
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
@@ -33,6 +33,7 @@ export function App() {
                 status={status}
                 onUpdateLot={updateLot}
                 onPlaceBid={placeBid}
+                onDeleteLot={deleteLot}
               />
             }
           />
